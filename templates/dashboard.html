@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome back, @{{ username }}!</h2>
+<div style="background: #f4f4f4; padding: 15px; display: inline-block;">
+    <h3>Your Balance: <span style="color: green;">{{ balance }} CatCoins</span></h3>
+</div>
+
+<h3>Your Recent Activity</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Recipient</th>
+        <th>Amount</th>
+        <th>Comment</th>
+        <th>Time</th>
+    </tr>
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t.recipient_name }}</td>
+        <td>{{ t.amount }} CC</td>
+        <td>{{ t.comment }}</td>
+        <td>{{ t.created_at }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="4">No transactions found. Go spend some coins!</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MeowBank - Crypto Lab</title>
+</head>
+<body>
+    <header>
+        <h1>🐈 MeowBank: CatCoin Crypto Hub</h1>
+        <nav>
+            <a href="/dashboard">Dashboard</a> | 
+            <a href="/transfer">Transfer Coins</a> | 
+            <a href="/api-result">API Search (SQLi/XSS)</a> | 
+            <a href="/csrf-demo">Free Cats (CSRF Demo)</a> | 
+            <a href="/admin">Admin Panel</a> | 
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+    <hr>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

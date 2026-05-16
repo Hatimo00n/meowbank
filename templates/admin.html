@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 style="color: red;">🚨 Admin Control Panel (Top Secret)</h2>
+<p>Current Active Session: <strong>{{ username }}</strong> | Privilege Level: <code>{{ role }}</code></p>
+
+<h3>Database Dump: System Users</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>User ID</th>
+        <th>Username</th>
+        <th>Password (Plaintext Lab)</th>
+        <th>System Role</th>
+        <th>Balance</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td><code>{{ u.password }}</code></td>
+        <td>{{ u.role }}</td>
+        <td>{{ u.balance }} CC</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

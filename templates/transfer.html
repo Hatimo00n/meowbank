@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Transfer CatCoins</h2>
+<p>Available Balance: <strong>{{ balance }} CatCoins</strong></p>
+
+{% if success %}<p style="color: green; font-weight: bold;">{{ success }}</p>{% endif %}
+{% if error %}<p style="color: red; font-weight: bold;">{{ error }}</p>{% endif %}
+
+<form action="/transfer" method="POST">
+    <label>Choose Recipient:</label><br>
+    <select name="recipient_slug">
+        {% for c in contacts %}
+            <option value="{{ c.slug }}">{{ c.name }} (Bal: {{ c.balance }} CC)</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Amount (CatCoins):</label><br>
+    <input type="number" name="amount" min="1" required><br><br>
+
+    <label>Comment:</label><br>
+    <input type="text" name="comment"><br><br>
+
+    <button type="submit">Execute Secure Transfer</button>
+</form>
+{% endblock %}

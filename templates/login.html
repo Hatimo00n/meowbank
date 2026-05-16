@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Sign In to your Cat-Wallet</h2>
+{% if error %}<p style="color: red; font-weight: bold;">{{ error }}</p>{% endif %}
+
+<form action="/login" method="POST">
+    <label>Username:</label><br>
+    <input type="text" name="username" required><br><br>
+    
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br><br>
+    
+    <button type="submit">Meow In</button>
+</form>
+{% endblock %}

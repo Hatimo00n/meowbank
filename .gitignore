@@ -1,0 +1,4 @@
+venv/
+__pycache__/
+meowbank.db
+.DS_Store

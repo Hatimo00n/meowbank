@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Lab Demo Hub: SQLi & Reflected XSS</h2>
+
+<fieldset>
+    <legend>Zone A: Reflected XSS Demo</legend>
+    <p>Trigger via URL param: <code>?message=&lt;script&gt;alert(1)&lt;/script&gt;</code></p>
+    <div style="border: 1px dashed black; padding: 10px; background: #fffde6;">
+        <!-- Милана, тут строго используем безопасный сырой вывод для демонстрации уязвимости -->
+        Status Message: {{ raw_message | safe }}
+    </div>
+</fieldset>
+
+<br>
+
+<fieldset>
+    <legend>Zone B: SQL Injection Demo</legend>
+    <p>Try putting this into the field: <code>' OR '1'='1</code></p>
+    <form action="/api-result" method="GET">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search transaction comments...">
+        <button type="submit">Search Database</button>
+    </form>
+
+    {% if search %}
+        <h4>Search results for: <code>{{ search }}</code></h4>
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Transaction Comment</th>
+                <th>Amount</th>
+            </tr>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.comment }}</td>
+                <td>{{ r.amount }} CC</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</fieldset>
+{% endblock %}
